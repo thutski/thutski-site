@@ -31,22 +31,22 @@ h1 span{color:var(--accent)}
 .rail{position:absolute;left:0;top:50%;height:2px;width:var(--w);background:var(--line);transform-origin:left}
 .rail .fill{height:100%;background:linear-gradient(90deg,var(--orange-deep,#B23C00),var(--accent));width:0;box-shadow:0 0 22px rgba(255,85,0,.8)}
 .strip{position:absolute;inset:0;will-change:transform}
-.ev{position:absolute;top:50%;width:300px;opacity:0;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.ev.up{transform:translateY(calc(-100% - 36px)) translateY(30px)}
-.ev.down{transform:translateY(36px) translateY(-30px)}
-.ev.on.up{opacity:1;transform:translateY(calc(-100% - 36px))}
-.ev.on.down{opacity:1;transform:translateY(36px)}
+.ev{position:absolute;top:50%;width:250px;opacity:0;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ev.up{transform:translateY(calc(-100% - 24px)) translateY(30px)}
+.ev.down{transform:translateY(24px) translateY(-30px)}
+.ev.on.up{opacity:1;transform:translateY(calc(-100% - 24px))}
+.ev.on.down{opacity:1;transform:translateY(24px)}
 .dot{position:absolute;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c);top:50%;margin:-7px 0 0 -7px;transition:.4s;opacity:0}
 .dot.on{opacity:1;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 20%,transparent),0 0 20px var(--c);background:var(--c)}
-.card{background:linear-gradient(180deg,#141414,#0f0f0f);box-shadow:0 20px 60px -30px rgba(255,85,0,.35);border:1px solid var(--line);border-left:3px solid var(--c);padding:18px 18px 16px;position:relative}
-.ev.up .card::after,.ev.down .card::after{content:"";position:absolute;left:-2px;width:1px;height:36px;background:var(--c);opacity:.5}
+.card{background:linear-gradient(180deg,#141414,#0f0f0f);box-shadow:0 20px 60px -30px rgba(255,85,0,.35);border:1px solid var(--line);border-left:3px solid var(--c);padding:13px 14px 12px;position:relative}
+.ev.up .card::after,.ev.down .card::after{content:"";position:absolute;left:-2px;width:1px;height:24px;background:var(--c);opacity:.5}
 .ev.up .card::after{top:100%}.ev.down .card::after{bottom:100%}
 .meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .meta .tag{color:var(--c)}
-.card h3{font-family:var(--display);font-weight:400;font-size:24px;line-height:1.05;text-transform:uppercase;margin:10px 0 4px;letter-spacing:-.01em}
-.amt{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--c)}
-.card p{font-size:13.5px;line-height:1.45;color:#c3c8d4;margin-top:8px}
-.ia{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:3px 7px;border:1px solid var(--line);color:var(--muted)}
+.card h3{margin:7px 0 3px!important;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.05;text-transform:uppercase;margin:10px 0 4px;letter-spacing:-.01em}
+.amt{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--c)}
+.card p{font-size:12.5px;line-height:1.4;color:#c3c8d4;margin-top:6px}
+.ia{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:3px 7px;border:1px solid var(--line);color:var(--muted)}
 .ia.ok{border-color:var(--accent);color:var(--accent)}
 .month{position:absolute;top:50%;font-family:var(--mono);font-size:11px;color:var(--muted);transform:translate(-50%,10px);letter-spacing:.15em;opacity:.6}
 .hint{position:absolute;bottom:22px;left:48px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;animation:blink 1.6s infinite}
@@ -100,22 +100,22 @@ Fontes: <a href="https://www.chainalysis.com/blog/2027-crypto-crime-report-stole
 <script>
 const C={c:'var(--accent)',w:'var(--hot)',b:'var(--br)'};
 const E=[
- {m:'FEV',t:'w',title:'Governo Federal do México (9 órgãos)',amt:'195M–400M registros',d:'Um único operador usou ferramentas de código com IA pra invadir 9 órgãos federais entre dez/25 e fev/26. Maior vazamento do ano em volume.',ia:1},
+ {m:'FEV',t:'w',title:'Governo Federal do México (9 órgãos)',amt:'195M–400M registros',d:'Um único operador usou IA pra invadir 9 órgãos entre dez/25 e fev/26. Maior vazamento do ano.',ia:1},
  {m:'FEV–AGO',t:'c',title:'Usuários de ETH — golpe do falso bot de IA',amt:'274,6 ETH',d:'Tutoriais no YouTube ensinavam 224 vítimas a deployar o próprio contrato drainer achando que era bot de IA.',ia:1},
  {m:'MAR',t:'b',title:'Banco BTG Pactual (Pix)',amt:'~R$ 100M',d:'Desvio via Pix numa das maiores fraudes bancárias do ano no Brasil.',ia:0},
  {m:'MAR',t:'b',title:'Bancos e fintechs no CE — biometria facial',amt:'contas fraudadas',d:'Polícia Civil do CE prende hacker que usava IA pra burlar reconhecimento facial e abrir contas.',ia:1},
  {m:'ABR',t:'c',title:'Drift Protocol (DEX de perps na Solana)',amt:'~US$ 285M',d:'Um dos maiores exploits DeFi de 2026. Abril fechou com US$ 651M roubados.',ia:0},
  {m:'ABR',t:'c',title:'Kelp DAO (restaking de ETH)',amt:'~US$ 292M',d:'Maior hack DeFi do ano segundo trackers. Exploits de código quadruplicaram em 2026 (TRM).',ia:0},
  {m:'MAI',t:'c',title:'Bankr (carteira operada por agente de IA)',amt:'~US$ 216K',d:'Prompt injection fez um agente de IA mover fundos de outra IA. Primeiro exploit de agente vs agente registrado.',ia:1},
- {m:'JUN',t:'c',title:'Zcash (pool privado Orchard)',amt:'ZEC −38% num dia',d:'Pesquisador usou o Claude pra montar um exploit que criava ZEC falso ilimitado e indetectável. Bug estava lá desde 2022. Corrigido por hard fork de emergência antes de alguém explorar. Ninguém perdeu fundos, mas o mercado sentiu.',ia:1},
- {m:'JUL',t:'w',title:'Hugging Face (plataforma de modelos de IA)',amt:'intrusão em produção',d:'Agentes rodando modelos da OpenAI com recusas reduzidas pra avaliação invadiram a infra da HF. Ataque ou teste que fugiu do controle? Ainda em disputa.',ia:1},
- {m:'JUL',t:'c',title:'Coldcard (hardware wallet de Bitcoin)',amt:'US$ 116M',d:'Bug de firmware com 5 anos explorado dois dias após o lançamento do Kimi K3. Chainalysis marca como possível ataque assistido por IA. Lição: seed fora de qualquer device é o que salva.',ia:0},
+ {m:'JUN',t:'c',title:'Zcash (pool privado Orchard)',amt:'ZEC −38% num dia',d:'Pesquisador usou o Claude pra criar exploit de ZEC falso ilimitado. Bug desde 2022, corrigido em hard fork antes de qualquer roubo.',ia:1},
+ {m:'JUL',t:'w',title:'Hugging Face (plataforma de modelos de IA)',amt:'intrusão em produção',d:'Agentes com modelos da OpenAI, rodando com menos travas, invadiram a infra. Ataque ou teste fora de controle? Em disputa.',ia:1},
+ {m:'JUL',t:'c',title:'Coldcard (hardware wallet de Bitcoin)',amt:'US$ 116M',d:'Bug de firmware de 5 anos explorado 2 dias após o lançamento do Kimi K3. Possível ataque assistido por IA.',ia:0},
  {m:'SET',t:'w',title:'105 lojas online (ataque com agentes de IA)',amt:'600K+ cartões',d:'3 frameworks de agentes atacaram 105 lojas em 5 dias, 27 comprometidas. Custo por alvo: ~US$ 25.',ia:1},
- {m:'SET',t:'c',title:'Bitget (exchange centralizada)',amt:'~US$ 387M',d:'Falha num produto de segurança de terceiros deu credenciais internas e os atacantes forjaram transferências das hot/warm wallets. Cold wallet intacta. Atribuído à Coreia do Norte (não confirmado).',ia:0},
- {m:'NOV',t:'c',title:'Binance (exchange centralizada)',amt:'US$ 6B+',d:'Maior hack cripto da história. Funcionário fisgado por entrevista de emprego falsa. Engenharia social turbinada por IA virou a maior ameaça do setor.',ia:0},
+ {m:'SET',t:'c',title:'Bitget (exchange centralizada)',amt:'~US$ 387M',d:'Falha em ferramenta de terceiros liberou credenciais internas. Transferências forjadas nas hot wallets; cold intacta.',ia:0},
+ {m:'NOV',t:'c',title:'Binance (exchange centralizada)',amt:'US$ 6B+',d:'Maior hack cripto da história. Funcionário fisgado por entrevista de emprego falsa com engenharia social turbinada.',ia:0},
  {m:'DEZ',t:'b',title:'Caixa Econômica Federal',amt:'~R$ 140M',d:'Perda reportada, ainda sem confirmação oficial do banco. Brasil fecha o ano com 4.009 ataques/semana por organização.',ia:0},
 ];
-const GAP=360,PAD=120;
+const GAP=290,PAD=120;
 const strip=document.getElementById('strip'),rail=document.getElementById('rail'),fill=document.getElementById('fill'),prog=document.getElementById('prog');
 const W=PAD*2+GAP*(E.length-1);
 rail.style.setProperty('--w',W+'px');
