@@ -86,6 +86,14 @@ Notas: "IA confirmada" = atribuição pública da vítima, investigadores ou emp
 Fontes: <a href="https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds/">Chainalysis</a> ·
 <a href="https://www.coindesk.com/markets/2026/09/25/bitget-s-usd351-million-hack-happened-via-spoofed-transfers-not-private-keys-ceo-gray-chen-says">CoinDesk/Bitget</a> ·
 <a href="https://www.coindesk.com/markets/2026/06/05/zcash-plummets-30-as-developer-reveals-a-major-bug-that-went-undetected-for-four-years">CoinDesk/Zcash</a> ·
+<a href="https://gambit.security/ai-assisted-breach-of-mexicos-government-infrastructure">Gambit/México</a> ·
+<a href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-03/btg-pactual-retoma-pix-apos-ataque-hacker-que-desviou-r-100-milhoes">Agência Brasil/BTG</a> ·
+<a href="https://www.opovo.com.br/noticias/fortaleza/2026/03/18/hacker-e-preso-em-fortaleza-suspeito-de-usar-ia-em-fraudes.html">O Povo/Fortaleza</a> ·
+<a href="https://www.trmlabs.com/resources/blog/north-korean-hackers-attack-drift-protocol-in-285-million-heist">TRM/Drift</a> ·
+<a href="https://www.chainalysis.com/blog/kelpdao-bridge-exploit-april-2026/">Chainalysis/Kelp</a> ·
+<a href="https://www.bleepingcomputer.com/news/security/binance-says-fake-job-interview-led-to-63-billion-crypto-heist/">BleepingComputer/Binance</a> ·
+<a href="https://timesbrasil.com.br/brasil/hackers-invadem-sistemas-da-caixa-e-transferem-r-140-milhoes-por-meio-de-pix/">Times Brasil/Caixa</a> ·
+<a href="https://forum.zcashcommunity.com/t/the-orchard-counterfeiting-vulnerability-and-next-steps/56015">Zcash Forum</a> ·
 <a href="https://www.forbes.com/sites/ninabambysheva/2026/11/12/after-binances-6-billion-burglary-ai-fueled-hacks-are-now-cryptos-biggest-threat/">Forbes</a> ·
 <a href="https://finance.yahoo.com/markets/crypto/articles/crypto-hacks-hit-record-near-140000190.html">TRM via Yahoo</a> ·
 <a href="https://news.dropstab.com/research/crypto-hacks">Dropstab</a> ·
@@ -100,31 +108,31 @@ Fontes: <a href="https://www.chainalysis.com/blog/2027-crypto-crime-report-stole
 <script>
 const C={c:'var(--accent)',w:'var(--hot)',b:'var(--br)'};
 const E=[
- {m:'FEV',t:'w',title:'Governo Federal do México (9 órgãos)',amt:'195M–400M registros',d:'Um único operador usou IA pra invadir 9 órgãos entre dez/25 e fev/26. Maior vazamento do ano.',ia:1},
+ {m:'DEZ–FEV',t:'w',title:'Governo Federal do México (9 órgãos)',amt:'Centenas de milhões de registros',d:'Um único hacker usou Claude Code e GPT-4.1 pra invadir 9 órgãos (SAT, INE, registro civil). ~150 GB vazados. O SAT nega acesso indevido.',ia:1},
  {m:'FEV–AGO',t:'c',title:'Usuários de ETH — golpe do falso bot de IA',amt:'274,6 ETH',d:'Tutoriais no YouTube ensinavam 224 vítimas a deployar o próprio contrato drainer achando que era bot de IA.',ia:1},
- {m:'MAR',t:'b',title:'Banco BTG Pactual (Pix)',amt:'~R$ 100M',d:'Desvio via Pix numa das maiores fraudes bancárias do ano no Brasil.',ia:0},
- {m:'MAR',t:'b',title:'Bancos e fintechs no CE — biometria facial',amt:'contas fraudadas',d:'Polícia Civil do CE prende hacker que usava IA pra burlar reconhecimento facial e abrir contas.',ia:1},
- {m:'ABR',t:'c',title:'Drift Protocol (DEX de perps na Solana)',amt:'~US$ 285M',d:'Um dos maiores exploits DeFi de 2026. Abril fechou com US$ 651M roubados.',ia:0},
- {m:'ABR',t:'c',title:'Kelp DAO (restaking de ETH)',amt:'~US$ 292M',d:'Maior hack DeFi do ano segundo trackers. Exploits de código quadruplicaram em 2026 (TRM).',ia:0},
- {m:'MAI',t:'c',title:'Bankr (carteira operada por agente de IA)',amt:'~US$ 216K',d:'Prompt injection fez um agente de IA mover fundos de outra IA. Primeiro exploit de agente vs agente registrado.',ia:1},
- {m:'JUN',t:'c',title:'Zcash (pool privado Orchard)',amt:'ZEC −38% num dia',d:'Pesquisador usou o Claude pra criar exploit de ZEC falso ilimitado. Bug desde 2022, corrigido em hard fork antes de qualquer roubo.',ia:1},
- {m:'JUL',t:'w',title:'Hugging Face (plataforma de modelos de IA)',amt:'intrusão em produção',d:'Agentes com modelos da OpenAI, rodando com menos travas, invadiram a infra. Ataque ou teste fora de controle? Em disputa.',ia:1},
- {m:'JUL',t:'c',title:'Coldcard (hardware wallet de Bitcoin)',amt:'US$ 116M',d:'Bug de firmware de 5 anos explorado 2 dias após o lançamento do Kimi K3. Possível ataque assistido por IA.',ia:0},
+ {m:'18 MAR',t:'b',title:'Bancos e fintechs no CE — biometria facial',amt:'R$ 368 mil apreendidos',d:'Polícia Civil do CE prende hacker que manipulava rosto das vítimas com IA pra burlar biometria e abrir contas falsas.',ia:1},
+ {m:'22 MAR',t:'b',title:'Banco BTG Pactual (Pix)',amt:'~R$ 100M',d:'Desvio via Pix fez o banco suspender o serviço por um dia. Valor não confirmado oficialmente; boa parte foi recuperada.',ia:0},
+ {m:'1 ABR',t:'c',title:'Drift Protocol (DEX de perps na Solana)',amt:'~US$ 285M',d:'Chave de admin comprometida e token falso pra manipular oráculo. Atribuído à Coreia do Norte (TRM/Mandiant).',ia:0},
+ {m:'18 ABR',t:'c',title:'Kelp DAO (restaking de ETH)',amt:'~US$ 292M',d:'116,5 mil rsETH drenados da bridge via LayerZero, atacando a infraestrutura de verificação. Ligado ao Lazarus.',ia:0},
+ {m:'MAI',t:'c',title:'Bankr (carteira operada por agente de IA)',amt:'~US$ 204K–216K',d:'Prompt injection fez um agente de IA mover fundos de outra IA. Primeiro exploit de agente vs agente registrado.',ia:1},
+ {m:'5 JUN',t:'c',title:'Zcash (pool privado Orchard)',amt:'ZEC −38% num dia',d:'Pesquisador usou o Claude pra criar exploit de ZEC falso ilimitado. Bug desde 2022, corrigido em hard fork antes de qualquer roubo.',ia:1},
+ {m:'21 JUL',t:'w',title:'Hugging Face (plataforma de modelos de IA)',amt:'intrusão em produção',d:'Agentes com modelos da OpenAI, rodando com menos travas, invadiram a infra. Ataque ou teste fora de controle? Em disputa.',ia:1},
+ {m:'30 JUL',t:'c',title:'Coldcard (hardware wallet de Bitcoin)',amt:'US$ 116M (1.816 BTC)',d:'Bug desde 2021 gerava seeds com ~40 bits de entropia em vez de 128. Começou 2 dias após o Kimi K3; IA é suspeita, não confirmada.',ia:0},
  {m:'SET',t:'w',title:'105 lojas online (ataque com agentes de IA)',amt:'600K+ cartões',d:'3 frameworks de agentes atacaram 105 lojas em 5 dias, 27 comprometidas. Custo por alvo: ~US$ 25.',ia:1},
- {m:'SET',t:'c',title:'Bitget (exchange centralizada)',amt:'~US$ 387M',d:'Falha em ferramenta de terceiros liberou credenciais internas. Transferências forjadas nas hot wallets; cold intacta.',ia:0},
- {m:'NOV',t:'c',title:'Binance (exchange centralizada)',amt:'US$ 6B+',d:'Maior hack cripto da história. Funcionário fisgado por entrevista de emprego falsa com engenharia social turbinada.',ia:0},
- {m:'DEZ',t:'b',title:'Caixa Econômica Federal',amt:'~R$ 140M',d:'Perda reportada, ainda sem confirmação oficial do banco. Brasil fecha o ano com 4.009 ataques/semana por organização.',ia:0},
+ {m:'24 SET',t:'c',title:'Bitget (exchange centralizada)',amt:'~US$ 387M',d:'Falha em ferramenta de terceiros liberou credenciais internas. Transferências forjadas nas hot wallets; cold intacta.',ia:0},
+ {m:'29 OUT',t:'c',title:'Binance (exchange centralizada)',amt:'~US$ 6,3B',d:'Maior hack cripto da história. Engenheiro instalou malware numa entrevista de emprego falsa. FBI atribui à Coreia do Norte.',ia:0},
+ {m:'DEZ',t:'b',title:'Caixa Econômica Federal',amt:'~R$ 140M',d:'Desvio via Pix de conta interna; banco não confirmou o valor, mas a PF já abriu operação. Clientes não foram afetados.',ia:0},
 ];
 const GAP=290,PAD=120;
 const strip=document.getElementById('strip'),rail=document.getElementById('rail'),fill=document.getElementById('fill'),prog=document.getElementById('prog');
-const W=PAD*2+GAP*(E.length-1);
+const W=PAD+GAP*(E.length-1)+300;
 rail.style.setProperty('--w',W+'px');
 document.getElementById('track').style.setProperty('--h',(E.length*45+100)+'vh');
 const nodes=E.map((e,i)=>{
   const x=PAD+i*GAP, c=C[e.t], up=i%2===0;
   const el=document.createElement('div');
   el.className='ev '+(up?'up':'down');el.style.left=(x-8)+'px';el.style.setProperty('--c',c);
-  el.innerHTML=`<div class="card"><div class="meta"><span>${e.m} 2026</span><span class="tag">${{c:'Cripto',w:'Mundo',b:'Brasil'}[e.t]}</span></div>
+  el.innerHTML=`<div class="card"><div class="meta"><span>${e.m}</span><span class="tag">${{c:'Cripto',w:'Mundo',b:'Brasil'}[e.t]}</span></div>
   <h3>${e.title}</h3><div class="amt">${e.amt}</div><p>${e.d}</p>
   <span class="ia ${e.ia?'ok':''}">${e.ia?'◆ IA confirmada':'◇ IA suspeita / contexto'}</span></div>`;
   const dot=document.createElement('div');dot.className='dot';dot.style.left=x+'px';dot.style.setProperty('--c',c);
@@ -133,7 +141,7 @@ const nodes=E.map((e,i)=>{
 function tick(){
   const tr=document.getElementById('track'),r=tr.getBoundingClientRect();
   const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-  const vw=innerWidth, head=PAD+p*(W-2*PAD);
+  const vw=innerWidth, head=PAD+p*(GAP*(E.length-1));
   const shift=Math.max(0,Math.min(head-vw*0.6,W-vw));
   strip.style.transform=`translateX(${-shift}px)`;
   fill.style.width=head+'px';
