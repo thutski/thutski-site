@@ -85,6 +85,7 @@ footer a{color:var(--accent)}
 Notas: "IA confirmada" = atribuição pública da vítima, investigadores ou empresa de IA. "IA suspeita" = analistas apontam uso provável de IA, sem prova. Valores variam entre fontes (Chainalysis, TRM, CertiK, Blockaid).<br>
 Fontes: <a href="https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds/">Chainalysis</a> ·
 <a href="https://www.coindesk.com/markets/2026/09/25/bitget-s-usd351-million-hack-happened-via-spoofed-transfers-not-private-keys-ceo-gray-chen-says">CoinDesk/Bitget</a> ·
+<a href="https://www.coindesk.com/markets/2026/06/05/zcash-plummets-30-as-developer-reveals-a-major-bug-that-went-undetected-for-four-years">CoinDesk/Zcash</a> ·
 <a href="https://www.forbes.com/sites/ninabambysheva/2026/11/12/after-binances-6-billion-burglary-ai-fueled-hacks-are-now-cryptos-biggest-threat/">Forbes</a> ·
 <a href="https://finance.yahoo.com/markets/crypto/articles/crypto-hacks-hit-record-near-140000190.html">TRM via Yahoo</a> ·
 <a href="https://news.dropstab.com/research/crypto-hacks">Dropstab</a> ·
@@ -99,19 +100,20 @@ Fontes: <a href="https://www.chainalysis.com/blog/2027-crypto-crime-report-stole
 <script>
 const C={c:'var(--accent)',w:'var(--hot)',b:'var(--br)'};
 const E=[
- {m:'FEV',t:'w',title:'Governo do México',amt:'195M–400M registros',d:'Um único operador usou ferramentas de código com IA pra invadir 9 órgãos federais entre dez/25 e fev/26. Maior vazamento do ano em volume.',ia:1},
- {m:'FEV–AGO',t:'c',title:'Golpe do "AI trading bot"',amt:'274,6 ETH',d:'Tutoriais no YouTube ensinavam 224 vítimas a deployar o próprio contrato drainer achando que era bot de IA.',ia:1},
- {m:'MAR',t:'b',title:'BTG Pactual — Pix',amt:'~R$ 100M',d:'Desvio via Pix numa das maiores fraudes bancárias do ano no Brasil.',ia:0},
- {m:'MAR',t:'b',title:'Fortaleza — biometria fake',amt:'contas fraudadas',d:'Polícia Civil do CE prende hacker que usava IA pra burlar reconhecimento facial e abrir contas.',ia:1},
- {m:'ABR',t:'c',title:'Drift Protocol',amt:'~US$ 285M',d:'Um dos maiores exploits DeFi de 2026. Abril fechou com US$ 651M roubados.',ia:0},
- {m:'ABR',t:'c',title:'KelpDAO',amt:'~US$ 292M',d:'Maior hack DeFi do ano segundo trackers. Exploits de código quadruplicaram em 2026 (TRM).',ia:0},
- {m:'MAI',t:'c',title:'Bankr × agente Grok',amt:'~US$ 216K',d:'Prompt injection fez um agente de IA mover fundos de outra IA. Primeiro exploit de agente vs agente registrado.',ia:1},
- {m:'JUL',t:'w',title:'Hugging Face',amt:'intrusão em produção',d:'Agentes rodando modelos da OpenAI com recusas reduzidas pra avaliação invadiram a infra da HF. Ataque ou teste que fugiu do controle? Ainda em disputa.',ia:1},
- {m:'JUL',t:'c',title:'Coldcard',amt:'US$ 116M',d:'Bug de firmware com 5 anos explorado dois dias após o lançamento do Kimi K3. Chainalysis marca como possível ataque assistido por IA. Lição: seed fora de qualquer device é o que salva.',ia:0},
- {m:'SET',t:'w',title:'Campanha agêntica no e-commerce',amt:'600K+ cartões',d:'3 frameworks de agentes atacaram 105 lojas em 5 dias, 27 comprometidas. Custo por alvo: ~US$ 25.',ia:1},
- {m:'SET',t:'c',title:'Bitget',amt:'~US$ 387M',d:'Falha num produto de segurança de terceiros deu credenciais internas e os atacantes forjaram transferências das hot/warm wallets. Cold wallet intacta. Atribuído à Coreia do Norte (não confirmado).',ia:0},
- {m:'NOV',t:'c',title:'Binance',amt:'US$ 6B+',d:'Maior hack cripto da história. Funcionário fisgado por entrevista de emprego falsa. Engenharia social turbinada por IA virou a maior ameaça do setor.',ia:0},
- {m:'DEZ',t:'b',title:'Caixa',amt:'~R$ 140M',d:'Perda reportada, ainda sem confirmação oficial do banco. Brasil fecha o ano com 4.009 ataques/semana por organização.',ia:0},
+ {m:'FEV',t:'w',title:'Governo Federal do México (9 órgãos)',amt:'195M–400M registros',d:'Um único operador usou ferramentas de código com IA pra invadir 9 órgãos federais entre dez/25 e fev/26. Maior vazamento do ano em volume.',ia:1},
+ {m:'FEV–AGO',t:'c',title:'Usuários de ETH — golpe do falso bot de IA',amt:'274,6 ETH',d:'Tutoriais no YouTube ensinavam 224 vítimas a deployar o próprio contrato drainer achando que era bot de IA.',ia:1},
+ {m:'MAR',t:'b',title:'Banco BTG Pactual (Pix)',amt:'~R$ 100M',d:'Desvio via Pix numa das maiores fraudes bancárias do ano no Brasil.',ia:0},
+ {m:'MAR',t:'b',title:'Bancos e fintechs no CE — biometria facial',amt:'contas fraudadas',d:'Polícia Civil do CE prende hacker que usava IA pra burlar reconhecimento facial e abrir contas.',ia:1},
+ {m:'ABR',t:'c',title:'Drift Protocol (DEX de perps na Solana)',amt:'~US$ 285M',d:'Um dos maiores exploits DeFi de 2026. Abril fechou com US$ 651M roubados.',ia:0},
+ {m:'ABR',t:'c',title:'Kelp DAO (restaking de ETH)',amt:'~US$ 292M',d:'Maior hack DeFi do ano segundo trackers. Exploits de código quadruplicaram em 2026 (TRM).',ia:0},
+ {m:'MAI',t:'c',title:'Bankr (carteira operada por agente de IA)',amt:'~US$ 216K',d:'Prompt injection fez um agente de IA mover fundos de outra IA. Primeiro exploit de agente vs agente registrado.',ia:1},
+ {m:'JUN',t:'c',title:'Zcash (pool privado Orchard)',amt:'ZEC −38% num dia',d:'Pesquisador usou o Claude pra montar um exploit que criava ZEC falso ilimitado e indetectável. Bug estava lá desde 2022. Corrigido por hard fork de emergência antes de alguém explorar. Ninguém perdeu fundos, mas o mercado sentiu.',ia:1},
+ {m:'JUL',t:'w',title:'Hugging Face (plataforma de modelos de IA)',amt:'intrusão em produção',d:'Agentes rodando modelos da OpenAI com recusas reduzidas pra avaliação invadiram a infra da HF. Ataque ou teste que fugiu do controle? Ainda em disputa.',ia:1},
+ {m:'JUL',t:'c',title:'Coldcard (hardware wallet de Bitcoin)',amt:'US$ 116M',d:'Bug de firmware com 5 anos explorado dois dias após o lançamento do Kimi K3. Chainalysis marca como possível ataque assistido por IA. Lição: seed fora de qualquer device é o que salva.',ia:0},
+ {m:'SET',t:'w',title:'105 lojas online (ataque com agentes de IA)',amt:'600K+ cartões',d:'3 frameworks de agentes atacaram 105 lojas em 5 dias, 27 comprometidas. Custo por alvo: ~US$ 25.',ia:1},
+ {m:'SET',t:'c',title:'Bitget (exchange centralizada)',amt:'~US$ 387M',d:'Falha num produto de segurança de terceiros deu credenciais internas e os atacantes forjaram transferências das hot/warm wallets. Cold wallet intacta. Atribuído à Coreia do Norte (não confirmado).',ia:0},
+ {m:'NOV',t:'c',title:'Binance (exchange centralizada)',amt:'US$ 6B+',d:'Maior hack cripto da história. Funcionário fisgado por entrevista de emprego falsa. Engenharia social turbinada por IA virou a maior ameaça do setor.',ia:0},
+ {m:'DEZ',t:'b',title:'Caixa Econômica Federal',amt:'~R$ 140M',d:'Perda reportada, ainda sem confirmação oficial do banco. Brasil fecha o ano com 4.009 ataques/semana por organização.',ia:0},
 ];
 const GAP=360,PAD=120;
 const strip=document.getElementById('strip'),rail=document.getElementById('rail'),fill=document.getElementById('fill'),prog=document.getElementById('prog');
