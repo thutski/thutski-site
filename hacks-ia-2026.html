@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hacks com IA — 2026 | WeSearch DAO</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Identidade: troque aqui pelos tokens oficiais da WeSearch DAO */
+:root{
+  --bg:#07080c; --panel:#0f1118; --line:#1f2330; --text:#e9ecf2; --muted:#8a90a2;
+  --accent:#c6ff3d; --hot:#ff3d5a; --br:#22d07a;
+  --display:'Space Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--display);overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;opacity:.35;mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 80%)}
+.track{height:var(--h,600vh);position:relative}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+header{padding:32px 48px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;position:relative;z-index:2}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(28px,4.2vw,56px);line-height:1;font-weight:700;margin-top:10px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.stat{font-family:var(--mono);text-align:right;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.stat b{display:block;font-size:clamp(28px,3.5vw,48px);color:var(--hot);font-family:var(--display);letter-spacing:-.02em}
+.legend{display:flex;gap:18px;padding:16px 48px 0;font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;position:relative;z-index:2}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.stage{flex:1;position:relative}
+.rail{position:absolute;left:0;top:50%;height:2px;width:var(--w);background:var(--line);transform-origin:left}
+.rail .fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--hot));width:0;box-shadow:0 0 18px var(--accent)}
+.strip{position:absolute;inset:0;will-change:transform}
+.ev{position:absolute;top:50%;width:300px;opacity:0;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ev.up{transform:translateY(calc(-100% - 36px)) translateY(30px)}
+.ev.down{transform:translateY(36px) translateY(-30px)}
+.ev.on.up{opacity:1;transform:translateY(calc(-100% - 36px))}
+.ev.on.down{opacity:1;transform:translateY(36px)}
+.dot{position:absolute;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c);top:50%;margin:-7px 0 0 -7px;transition:.4s;opacity:0}
+.dot.on{opacity:1;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 20%,transparent),0 0 20px var(--c);background:var(--c)}
+.card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);padding:18px 18px 16px;position:relative}
+.ev.up .card::after,.ev.down .card::after{content:"";position:absolute;left:-2px;width:1px;height:36px;background:var(--c);opacity:.5}
+.ev.up .card::after{top:100%}.ev.down .card::after{bottom:100%}
+.meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.meta .tag{color:var(--c)}
+.card h3{font-size:20px;margin:10px 0 4px;letter-spacing:-.01em}
+.amt{font-family:var(--mono);font-size:22px;font-weight:600;color:var(--c)}
+.card p{font-size:13.5px;line-height:1.45;color:#c3c8d4;margin-top:8px}
+.ia{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:3px 7px;border:1px solid var(--line);color:var(--muted)}
+.ia.ok{border-color:var(--accent);color:var(--accent)}
+.month{position:absolute;top:50%;font-family:var(--mono);font-size:11px;color:var(--muted);transform:translate(-50%,10px);letter-spacing:.15em;opacity:.6}
+.hint{position:absolute;bottom:22px;left:48px;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.progress{position:absolute;bottom:22px;right:48px;font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.15em}
+footer{padding:48px;font-family:var(--mono);font-size:11px;color:var(--muted);line-height:1.8;max-width:900px}
+footer a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.ev,.dot{transition:none}.hint{animation:none}}
+</style>
+</head>
+<body>
+<div class="track" id="track">
+  <div class="sticky">
+    <header>
+      <div>
+        <div class="brand">WeSearch DAO // Research</div>
+        <h1>2026: o ano em que a <span>IA</span><br>virou arma de hacker</h1>
+      </div>
+      <div class="stat">roubado em cripto em 2026<b>US$ 10B</b>recorde · Chainalysis</div>
+    </header>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>Cripto</span>
+      <span><i style="background:var(--hot)"></i>Mundo</span>
+      <span><i style="background:var(--br)"></i>Brasil</span>
+    </div>
+    <div class="stage" id="stage">
+      <div class="strip" id="strip">
+        <div class="rail" id="rail"><div class="fill" id="fill"></div></div>
+      </div>
+      <div class="hint">scroll → </div>
+      <div class="progress" id="prog">00 / 00</div>
+    </div>
+  </div>
+</div>
+<footer>
+Notas: "IA confirmada" = atribuição pública da vítima, investigadores ou empresa de IA. "IA suspeita" = analistas apontam uso provável de IA, sem prova. Valores variam entre fontes (Chainalysis, TRM, CertiK, Blockaid).<br>
+Fontes: <a href="https://www.chainalysis.com/blog/2027-crypto-crime-report-stolen-funds/">Chainalysis</a> ·
+<a href="https://www.forbes.com/sites/ninabambysheva/2026/11/12/after-binances-6-billion-burglary-ai-fueled-hacks-are-now-cryptos-biggest-threat/">Forbes</a> ·
+<a href="https://finance.yahoo.com/markets/crypto/articles/crypto-hacks-hit-record-near-140000190.html">TRM via Yahoo</a> ·
+<a href="https://news.dropstab.com/research/crypto-hacks">Dropstab</a> ·
+<a href="https://metamask.io/news/crypto-security-report-may-2026">MetaMask</a> ·
+<a href="https://www.trmlabs.com/resources/blog/fake-ai-trading-bots-are-getting-victims-to-build-their-own-drainers">TRM Labs</a> ·
+<a href="https://en.wikipedia.org/wiki/OpenAI_rogue_agent_breach_of_Hugging_Face">Wikipedia/HF</a> ·
+<a href="https://www.reflectiz.com/blog/the-7-biggest-ai-agent-attacks-of-2026/">Reflectiz</a> ·
+<a href="https://aviatrix.ai/threat-research-center/ai-tools-massive-attacks-little-cost-2026-agentic-infostealer/">Aviatrix</a> ·
+<a href="https://painelpolitico.com/2026-o-ano-em-que-a-ia-virou-agente-e-tambem-arma">Painel Político</a> ·
+<a href="https://securityleaders.com.br/brasil-chega-ao-fim-de-2026-com-media-de-4-mil-ataques-ciberneticos-semanais-por-organizacao/">Security Leaders</a>
+</footer>
+<script>
+const C={c:'var(--accent)',w:'var(--hot)',b:'var(--br)'};
+const E=[
+ {m:'FEV',t:'w',title:'Governo do México',amt:'195M–400M registros',d:'Um único operador usou ferramentas de código com IA pra invadir 9 órgãos federais entre dez/25 e fev/26. Maior vazamento do ano em volume.',ia:1},
+ {m:'FEV–AGO',t:'c',title:'Golpe do "AI trading bot"',amt:'274,6 ETH',d:'Tutoriais no YouTube ensinavam 224 vítimas a deployar o próprio contrato drainer achando que era bot de IA.',ia:1},
+ {m:'MAR',t:'b',title:'BTG Pactual — Pix',amt:'~R$ 100M',d:'Desvio via Pix numa das maiores fraudes bancárias do ano no Brasil.',ia:0},
+ {m:'MAR',t:'b',title:'Fortaleza — biometria fake',amt:'contas fraudadas',d:'Polícia Civil do CE prende hacker que usava IA pra burlar reconhecimento facial e abrir contas.',ia:1},
+ {m:'ABR',t:'c',title:'Drift Protocol',amt:'~US$ 285M',d:'Um dos maiores exploits DeFi de 2026. Abril fechou com US$ 651M roubados.',ia:0},
+ {m:'ABR',t:'c',title:'KelpDAO',amt:'~US$ 292M',d:'Maior hack DeFi do ano segundo trackers. Exploits de código quadruplicaram em 2026 (TRM).',ia:0},
+ {m:'MAI',t:'c',title:'Bankr × agente Grok',amt:'~US$ 216K',d:'Prompt injection fez um agente de IA mover fundos de outra IA. Primeiro exploit de agente vs agente registrado.',ia:1},
+ {m:'JUL',t:'w',title:'Hugging Face',amt:'intrusão em produção',d:'Agentes rodando modelos da OpenAI com recusas reduzidas pra avaliação invadiram a infra da HF. Ataque ou teste que fugiu do controle? Ainda em disputa.',ia:1},
+ {m:'JUL',t:'c',title:'Coldcard',amt:'US$ 116M',d:'Bug de firmware com 5 anos explorado dois dias após o lançamento do Kimi K3. Chainalysis marca como possível ataque assistido por IA. Lição: seed fora de qualquer device é o que salva.',ia:0},
+ {m:'SET',t:'w',title:'Campanha agêntica no e-commerce',amt:'600K+ cartões',d:'3 frameworks de agentes atacaram 105 lojas em 5 dias, 27 comprometidas. Custo por alvo: ~US$ 25.',ia:1},
+ {m:'NOV',t:'c',title:'Binance',amt:'US$ 6B+',d:'Maior hack cripto da história. Funcionário fisgado por entrevista de emprego falsa. Engenharia social turbinada por IA virou a maior ameaça do setor.',ia:0},
+ {m:'DEZ',t:'b',title:'Caixa',amt:'~R$ 140M',d:'Perda reportada, ainda sem confirmação oficial do banco. Brasil fecha o ano com 4.009 ataques/semana por organização.',ia:0},
+];
+const GAP=360,PAD=120;
+const strip=document.getElementById('strip'),rail=document.getElementById('rail'),fill=document.getElementById('fill'),prog=document.getElementById('prog');
+const W=PAD*2+GAP*(E.length-1);
+rail.style.setProperty('--w',W+'px');
+document.getElementById('track').style.setProperty('--h',(E.length*45+100)+'vh');
+const nodes=E.map((e,i)=>{
+  const x=PAD+i*GAP, c=C[e.t], up=i%2===0;
+  const el=document.createElement('div');
+  el.className='ev '+(up?'up':'down');el.style.left=(x-8)+'px';el.style.setProperty('--c',c);
+  el.innerHTML=`<div class="card"><div class="meta"><span>${e.m} 2026</span><span class="tag">${{c:'Cripto',w:'Mundo',b:'Brasil'}[e.t]}</span></div>
+  <h3>${e.title}</h3><div class="amt">${e.amt}</div><p>${e.d}</p>
+  <span class="ia ${e.ia?'ok':''}">${e.ia?'◆ IA confirmada':'◇ IA suspeita / contexto'}</span></div>`;
+  const dot=document.createElement('div');dot.className='dot';dot.style.left=x+'px';dot.style.setProperty('--c',c);
+  strip.append(el,dot);return {el,dot,x};
+});
+function tick(){
+  const tr=document.getElementById('track'),r=tr.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  const vw=innerWidth, head=PAD+p*(W-2*PAD);
+  const shift=Math.max(0,Math.min(head-vw*0.6,W-vw));
+  strip.style.transform=`translateX(${-shift}px)`;
+  fill.style.width=head+'px';
+  let n=0;nodes.forEach(o=>{const on=o.x<=head+4;o.el.classList.toggle('on',on);o.dot.classList.toggle('on',on);if(on)n++});
+  prog.textContent=String(n).padStart(2,'0')+' / '+String(E.length).padStart(2,'0');
+}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
+</script>
+</body>
+</html>
